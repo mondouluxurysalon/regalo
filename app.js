@@ -3,6 +3,7 @@
 const $=q=>document.querySelector(q),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";"),pes=n=>"$"+Number(n).toLocaleString("es-MX"),calma=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const VACIO={motivo:"Cumpleaños",serv:[],llave:null,ab:[],de:"",para:"",suc:"",nota:"",gustos:"",fecha:"ella",dia:"",listo:0};
 let S={...VACIO};try{S={...S,...JSON.parse(sessionStorage.getItem("regalo")||"{}")}}catch{}
+S.serv=S.serv.filter(i=>SERV[i]); /* lo que se quitó del catálogo no se queda en una visita abierta */
 const guarda=()=>{try{sessionStorage.setItem("regalo",JSON.stringify(S))}catch{}};
 const MANANA=(()=>{const d=new Date();d.setDate(d.getDate()+1);return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`})(),fecha=s=>new Date(s+"T12:00:00").toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"long"});
 const items=()=>S.serv.map(i=>SERV[i]),consumo=()=>items().reduce((a,s)=>a+s.p,0),llave=()=>LLAVES.find(l=>l.id===S.llave),total=()=>{const c=consumo(),l=llave();return l?l.p+Math.max(0,c-l.p):c},queda=()=>{const l=llave();return l?Math.max(0,l.p-consumo()):0},hay=()=>S.serv.length||S.llave,suc=()=>SUC.find(s=>s.id===S.suc);

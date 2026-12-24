@@ -14,7 +14,6 @@ const CATALOGO=[
  {id:"brazilian",n:"Brazilian Blowout",p:5900,min:180,d:"Meses de cabello suave y sin frizz."}]},
 {g:"Corte y color",i:[
  {id:"corte",n:"Corte de mujer",p:1100,min:60,d:"Pensado para la forma de su rostro."},
- {id:"corteh",n:"Corte de hombre",p:720,min:60,d:"Corte y estilo, a su medida."},
  {id:"bano",n:"Baño de color",p:1850,min:60,d:"Renueva su tono y su brillo."},
  {id:"balayage",n:"Diseño de color balayage",p:5500,min:180,d:"Luz natural, diseñada para su rostro."},
  {id:"global",n:"Diseño de color global",p:7500,min:240,d:"Un cambio de look completo."}]}];
